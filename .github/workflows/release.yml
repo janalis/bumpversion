@@ -54,7 +54,7 @@ jobs:
           test "$(cat VERSION)" = "$(jq -r .version "$RUNNER_TEMP/release.json")"
           jq -r .notes "$RUNNER_TEMP/release.json" > "$RUNNER_TEMP/release-notes.md"
           jq -r '"tag=\(.tag)\nversion=\(.version)\nprerelease=\(.prerelease)"' "$RUNNER_TEMP/release.json" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: npm
