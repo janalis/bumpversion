@@ -74,7 +74,7 @@ final class KeepAChangelog
                 $end = $i;
             }
         }
-        if (null === $start || null === $date) {
+        if (null === $start) {
             throw new \RuntimeException('No dated changelog section exists for this release.');
         }
         $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $date);

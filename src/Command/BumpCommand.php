@@ -65,7 +65,7 @@ final class BumpCommand extends Command
         $planner = new ReleasePlanner();
         $plan = $planner->plan($filename, $config, $next, $input->getOption('date'), $prefix);
         if ($commit) {
-            $git?->validateFiles($plan->files());
+            $git->validateFiles($plan->files());
         }
         $output->writeln("$current → $next", OutputInterface::OUTPUT_RAW);
         foreach ($planner->reports as $report) {
